@@ -1,3 +1,5 @@
+import shop from '../data/shop.json'
+
 // Helper functions for creating structured data (JSON-LD)
 
 export function createWebSiteStructuredData() {
@@ -17,59 +19,49 @@ export function createWebSiteStructuredData() {
         '@type': 'ImageObject',
         url: 'https://telecom-electronics.com/logo.png'
       }
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: 'https://telecom-electronics.com/products?search={search_term_string}',
-      'query-input': 'required name=search_term_string'
     }
   }
 }
 
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+// Only add facts here that customers can verify on the site. Do not add an
+// aggregateRating: Google does not allow businesses to mark up their own rating.
 export function createLocalBusinessStructuredData() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': 'https://telecom-electronics.com',
-    name: 'Telecom Electronics',
-    alternateName: 'Security Zone',
-    description: 'Your trusted partner for advanced security and surveillance solutions. We specialize in CCTV systems, access control, fire safety, networking, and complete security infrastructure.',
+    '@type': 'ElectronicsStore',
+    '@id': 'https://telecom-electronics.com/#business',
+    name: shop.name,
+    description: shop.intro,
     image: 'https://telecom-electronics.com/og-image.jpg',
     logo: 'https://telecom-electronics.com/logo.png',
-    url: 'https://telecom-electronics.com',
-    telephone: '+917004831973',
-    priceRange: '$$',
+    url: 'https://telecom-electronics.com/',
+    telephone: shop.primaryPhone,
+    email: shop.email,
+    foundingDate: '1984',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Ground Floor, Prabhat Building, Opposite Veena Cinema, Pillar No 17, Main Station Road, Frazer Road',
-      addressLocality: 'Patna',
-      addressRegion: 'Bihar',
-      postalCode: '800001',
+      streetAddress: `${shop.address.line1}, ${shop.address.line2}`,
+      addressLocality: shop.address.city,
+      addressRegion: shop.address.state,
+      postalCode: shop.address.pincode,
       addressCountry: 'IN'
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '25.5941',
-      longitude: '85.1376'
+      latitude: 25.605609,
+      longitude: 85.138716
     },
+    areaServed: { '@type': 'City', name: 'Patna' },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        dayOfWeek: WEEKDAYS,
         opens: '10:00',
         closes: '21:00'
       }
-    ],
-    sameAs: [
-      'https://facebook.com/',
-      'https://instagram.com/',
-      'https://youtube.com/'
-    ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '150'
-    }
+    ]
   }
 }
 

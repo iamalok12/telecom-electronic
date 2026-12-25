@@ -1,4 +1,4 @@
-export default function SectionHeader({ eyebrow, title, subtitle, align = 'left' }) {
+export default function SectionHeader({ eyebrow, title, subtitle, align = 'left', as: Heading = 'h2' }) {
   const alignClass = align === 'center' ? 'text-center mx-auto' : ''
   return (
     <div className={`max-w-2xl ${alignClass}`}>
@@ -7,9 +7,9 @@ export default function SectionHeader({ eyebrow, title, subtitle, align = 'left'
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-3 text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
+      <Heading className="mt-3 text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
         {title}
-      </h2>
+      </Heading>
       {subtitle && (
         <p className="mt-3 text-gray-500 leading-relaxed">{subtitle}</p>
       )}

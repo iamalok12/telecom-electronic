@@ -5,11 +5,12 @@ export default function SEO({
   title = 'Telecom Electronics',
   description = 'Your trusted partner for advanced CCTV cameras, security systems, and surveillance solutions in Patna. Professional installation, maintenance, and 24/7 support.',
   keywords = 'CCTV cameras, security systems, surveillance, Patna, Bihar, CCTV installation, security solutions, IP cameras, DVR, NVR',
-  image = '/og-image.jpg',
+  image = 'https://telecom-electronics.com/og-image.jpg',
   url = 'https://telecom-electronics.com',
   type = 'website',
   author = 'Telecom Electronics',
-  structuredData = null
+  structuredData = null,
+  noindex = false
 }) {
   const fullTitle = title === 'Telecom Electronics' ? title : `${title} | Telecom Electronics`
   const siteUrl = url || 'https://telecom-electronics.com'
@@ -22,7 +23,7 @@ export default function SEO({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content={author} />
-      <link rel="canonical" href={siteUrl} />
+      {!noindex && <link rel="canonical" href={siteUrl} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
@@ -41,7 +42,7 @@ export default function SEO({
       <meta property="twitter:image" content={image} />
 
       {/* Additional SEO Tags */}
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
       <meta name="language" content="English" />
       <meta name="revisit-after" content="7 days" />
       <meta name="distribution" content="global" />
@@ -50,8 +51,8 @@ export default function SEO({
       {/* Geo Tags for Local SEO */}
       <meta name="geo.region" content="IN-BR" />
       <meta name="geo.placename" content="Patna" />
-      <meta name="geo.position" content="25.5941;85.1376" />
-      <meta name="ICBM" content="25.5941, 85.1376" />
+      <meta name="geo.position" content="25.605609;85.138716" />
+      <meta name="ICBM" content="25.605609, 85.138716" />
 
       {/* Structured Data */}
       {structuredData && (
@@ -71,5 +72,6 @@ SEO.propTypes = {
   url: PropTypes.string,
   type: PropTypes.string,
   author: PropTypes.string,
-  structuredData: PropTypes.object
+  structuredData: PropTypes.oneOfType([PropTypes.object, PropTypes.array]),
+  noindex: PropTypes.bool
 }

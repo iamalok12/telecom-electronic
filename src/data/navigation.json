@@ -5,5 +5,9 @@
     { "name": "Solutions", "path": "/solutions" },
     { "name": "Partners", "path": "/partners" },
     { "name": "Contact", "path": "/contact" }
+  ],
+  "services": [
+    { "name": "CCTV Installation in Patna", "path": "/cctv-installation-patna" },
+    { "name": "CCTV Camera Price in Patna", "path": "/cctv-camera-price-patna" }
   ]
 }

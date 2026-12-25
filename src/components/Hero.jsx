@@ -16,7 +16,7 @@ export default function Hero() {
   const [scanAngle, setScanAngle] = useState(0)
   const [motionPings, setMotionPings] = useState([])
 
-  const [clock, setClock] = useState(() => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' }))
+  const [clock, setClock] = useState('--:--:--')
 
   // Rotate scan line
   useEffect(() => {
@@ -83,9 +83,13 @@ export default function Hero() {
           </span>
 
           <h1 className="mt-5 text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.05]">
-            Protect what matters with
-            <span className="block gradient-text">{shop.name}.</span>
+            CCTV Shop in Patna for
+            <span className="block gradient-text">homes &amp; businesses.</span>
           </h1>
+
+          <p className="mt-4 text-lg md:text-xl font-semibold text-gray-800">
+            Protect what matters with {shop.name}.
+          </p>
 
           <p className="mt-5 text-base md:text-lg text-gray-600 max-w-xl leading-relaxed">
             {shop.intro}

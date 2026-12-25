@@ -4,14 +4,15 @@ import { db } from '../config/firebase'
 import SectionHeader from '../components/SectionHeader'
 import ProductCard from '../components/ProductCard'
 import AnimateIn from '../components/AnimateIn'
+import { getInitialData, isOffline } from '../utils/initialData'
 import SEO from '../components/SEO'
 import { createBreadcrumbStructuredData } from '../utils/structuredData'
 
 export default function Products() {
   const [active, setActive] = useState('all')
-  const [products, setProducts] = useState([])
-  const [categories, setCategories] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [products, setProducts] = useState(() => getInitialData('products'))
+  const [categories, setCategories] = useState(() => getInitialData('categories'))
+  const [loading, setLoading] = useState(() => getInitialData('products').length === 0)
 
   // Fetch products and categories from Firestore
   useEffect(() => {
@@ -23,7 +24,7 @@ export default function Products() {
           id: doc.id,
           ...doc.data()
         }))
-        setProducts(productsData)
+        if (!isOffline(productsSnapshot)) setProducts(productsData)
 
         // Fetch categories
         const categoriesSnapshot = await getDocs(collection(db, 'categories'))
@@ -31,7 +32,7 @@ export default function Products() {
           id: doc.id,
           ...doc.data()
         }))
-        setCategories(categoriesData)
+        if (!isOffline(categoriesSnapshot)) setCategories(categoriesData)
       } catch (error) {
         console.error('Error fetching data:', error)
       } finally {
@@ -57,16 +58,17 @@ export default function Products() {
   return (
     <div className="container-x py-14 md:py-20">
       <SEO 
-        title="CCTV Products - Cameras, Recorders & Accessories"
-        description="Browse our advanced range of CCTV cameras, DVRs, NVRs, and security accessories. IP cameras, analog cameras, network video recorders, and more from trusted brands."
+        title="CCTV Cameras, DVR & NVR in Patna"
+        description="Browse CCTV cameras, DVRs, NVRs and accessories at our shop on Frazer Road, Patna. Call or WhatsApp Telecom Electronics for current prices and combos."
         keywords="CCTV cameras, IP cameras, DVR, NVR, security cameras, surveillance cameras, dome cameras, bullet cameras, PTZ cameras, CCTV accessories"
         url="https://telecom-electronics.com/products"
         structuredData={breadcrumbData}
       />
       <AnimateIn variant="fade-up">
         <SectionHeader
+          as="h1"
           eyebrow="Our Products"
-          title="Cameras, recorders & accessories"
+          title="CCTV cameras, recorders & accessories in Patna"
           subtitle="Browse our advanced range of security, surveillance and safety solutions. Call us for live pricing and combos."
         />
       </AnimateIn>

@@ -4,7 +4,7 @@ import { db } from '../config/firebase'
 import SectionHeader from '../components/SectionHeader'
 import AnimateIn from '../components/AnimateIn'
 import SEO from '../components/SEO'
-import { createBreadcrumbStructuredData } from '../utils/structuredData'
+import { createBreadcrumbStructuredData, createLocalBusinessStructuredData } from '../utils/structuredData'
 import shop from '../data/shop.json'
 import { getCtaLinks } from '../utils/links'
 import { PhoneIcon, MailIcon, MapPinIcon, WhatsAppIcon, ArrowRightIcon } from '../components/Icons'
@@ -86,16 +86,17 @@ export default function Contact() {
   return (
     <div className="container-x py-14 md:py-20">
       <SEO 
-        title="Contact Us - Get in Touch for Security Solutions"
-        description="Visit our shop in Patna, call us, or send a WhatsApp message. Free consultations and site surveys available. Mon-Sat 10 AM - 9 PM."
+        title="Contact Our CCTV Shop in Patna"
+        description="Visit our CCTV shop on Frazer Road, Patna, opposite Veena Cinema. Call +91 7004831973 or WhatsApp us. Open Mon-Sat, 10 AM - 9 PM."
         keywords="contact Telecom Electronics, Patna security shop, CCTV shop Patna, free consultation, site survey, contact security solutions"
         url="https://telecom-electronics.com/contact"
-        structuredData={breadcrumbData}
+        structuredData={[createLocalBusinessStructuredData(), breadcrumbData]}
       />
       <AnimateIn variant="fade-up">
         <SectionHeader
+          as="h1"
           eyebrow="Contact"
-          title="Let's secure your space"
+          title="Contact our CCTV shop in Patna"
           subtitle="Visit our shop, call us, or send a message on WhatsApp — we usually respond within minutes during business hours."
         />
       </AnimateIn>

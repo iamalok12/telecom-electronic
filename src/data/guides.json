@@ -1,0 +1,79 @@
+{
+  "installation": {
+    "path": "/cctv-installation-patna",
+    "seoTitle": "CCTV Installation in Patna",
+    "seoDescription": "CCTV camera installation in Patna for homes, shops, offices and institutions. Free site survey from Telecom Electronics, Frazer Road, in business since 1984.",
+    "eyebrow": "Installation",
+    "title": "CCTV installation in Patna",
+    "intro": "Telecom Electronics supplies, installs and maintains CCTV systems for homes, shops, offices and institutions. We have been in business in Patna since 1984.",
+    "sections": [
+      {
+        "heading": "How it works",
+        "points": [
+          { "title": "Tell us what you need", "text": "Call, WhatsApp or visit the shop. The type of building and the areas you want to watch are enough to start." },
+          { "title": "Free site survey", "text": "We look at entrances, blind spots, lighting and cable routes, then suggest camera positions." },
+          { "title": "Quote", "text": "You get a price based on your site and the equipment you choose, with no obligation." },
+          { "title": "Installation and setup", "text": "We fit the cameras and recorder and set up recording." },
+          { "title": "Maintenance", "text": "We also service and upgrade existing systems." }
+        ]
+      },
+      {
+        "heading": "Planning cameras for your property",
+        "points": [
+          { "title": "Homes", "text": "Start with the main gate, front door, parking area and stairs or terrace access." },
+          { "title": "Shops", "text": "Cover the entrance, billing counter, display area and stock room." },
+          { "title": "Offices", "text": "Reception, corridors, server or record rooms and parking are the usual priorities." },
+          { "title": "Schools, hospitals and hotels", "text": "Larger sites often need a network system with central monitoring, so a survey is important." }
+        ]
+      },
+      {
+        "heading": "DVR or NVR: which one do you need?",
+        "text": "A DVR records from analogue HD cameras over coaxial cable and usually costs less for small sites. An NVR records from IP cameras over network cable, which makes it easier to use higher resolutions and to expand later. If you already have cameras, their wiring often decides which is more practical."
+      }
+    ],
+    "questions": [
+      { "q": "Can I watch my cameras on my phone?", "a": "Most current DVRs and NVRs support mobile viewing when they are connected to the internet. Tell us if you need this so that we suggest a suitable recorder." },
+      { "q": "Will the cameras work during a power cut?", "a": "Only if the cameras and recorder have backup power, such as a UPS or inverter. Mention it during the survey so it can be planned." },
+      { "q": "Can you repair or upgrade an existing CCTV system?", "a": "Yes, we handle maintenance and upgrades. Share the brand and number of cameras when you contact us." }
+    ],
+    "related": { "path": "/cctv-camera-price-patna", "name": "What affects CCTV prices" }
+  },
+  "price": {
+    "path": "/cctv-camera-price-patna",
+    "seoTitle": "CCTV Camera Price in Patna",
+    "seoDescription": "What decides the price of a CCTV camera setup in Patna: cameras, recorder, hard disk, cabling and installation. Get a quote from Telecom Electronics.",
+    "eyebrow": "Price guide",
+    "title": "CCTV camera price in Patna",
+    "intro": "The cost of a CCTV setup depends on the number and type of cameras, how long you want to keep recordings and the cabling your building needs. Here is what goes into a quote.",
+    "sections": [
+      {
+        "heading": "What you pay for",
+        "points": [
+          { "title": "Cameras", "text": "Resolution, night vision, audio and pan-tilt-zoom all affect the price of each camera." },
+          { "title": "Recorder", "text": "DVRs and NVRs are sold by number of channels. A spare channel or two makes it easier to add cameras later." },
+          { "title": "Hard disk", "text": "More cameras, higher resolution and longer recording history all need more storage." },
+          { "title": "Cable and accessories", "text": "Cable length, power supplies, connectors, network switches and mounting boxes add up on larger sites." },
+          { "title": "Installation", "text": "Height, wall type and hidden wiring affect the work involved." }
+        ]
+      },
+      {
+        "heading": "How to keep the cost down",
+        "points": [
+          { "title": "Cover key points first", "text": "Entrances and cash counters matter more than covering every corner on day one." },
+          { "title": "Match the camera to the job", "text": "A small room does not need the same camera as a long driveway or open yard." },
+          { "title": "Reuse what works", "text": "Existing cable or cameras can sometimes be kept when upgrading. We can check this during the survey." }
+        ]
+      },
+      {
+        "heading": "Get today's price",
+        "text": "Prices change with brand, model and stock, so we do not publish a fixed list. Send us the type of property, the number of cameras and roughly how many days of recording you want, and we will share a quote."
+      }
+    ],
+    "questions": [
+      { "q": "How many cameras do I need?", "a": "Count the entrances first, then the places where money, stock or vehicles are kept. A free site survey will confirm the number." },
+      { "q": "Is a wired or Wi-Fi camera better?", "a": "Wi-Fi cameras suit one or two indoor spots with a strong signal. Wired systems are usually more dependable for shops, offices and continuous recording." },
+      { "q": "Is the site survey really free?", "a": "Yes. We offer free site surveys with no obligation to buy." }
+    ],
+    "related": { "path": "/cctv-installation-patna", "name": "How our CCTV installation works" }
+  }
+}

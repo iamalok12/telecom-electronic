@@ -3,6 +3,7 @@ import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../config/firebase'
 import SectionHeader from '../components/SectionHeader'
 import AnimateIn from '../components/AnimateIn'
+import { getInitialData, isOffline } from '../utils/initialData'
 import SEO from '../components/SEO'
 import { createBreadcrumbStructuredData } from '../utils/structuredData'
 import clientsData from '../data/clients.json'
@@ -35,8 +36,8 @@ const getCategoryIcon = (categoryName) => {
 }
 
 export default function Partners() {
-  const [partners, setPartners] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [partners, setPartners] = useState(() => getInitialData('partners'))
+  const [loading, setLoading] = useState(() => getInitialData('partners').length === 0)
 
   useEffect(() => {
     const fetchPartners = async () => {
@@ -48,7 +49,7 @@ export default function Partners() {
           ...doc.data()
         }))
         const sortedPartners = partnersData.sort((a, b) => a.name.localeCompare(b.name))
-        setPartners(sortedPartners)
+        if (!isOffline(querySnapshot)) setPartners(sortedPartners)
       } catch (error) {
         console.error('Error fetching partners:', error)
       } finally {
@@ -67,7 +68,7 @@ export default function Partners() {
   return (
     <div className="container-x py-14 md:py-20">
       <SEO 
-        title="Our Partners & Clients - Trusted Security Brands"
+        title="CCTV Brands & Clients in Patna, Bihar"
         description="We stock and service products from leading security manufacturers. Trusted by government institutions, hospitals, hotels, and universities across Bihar and Jharkhand since 1984."
         keywords="CCTV brands, security brands, Hikvision, Dahua, CP Plus, security manufacturers, government clients, hospital security, hotel security, university security, Bihar security systems"
         url="https://telecom-electronics.com/partners"
@@ -75,6 +76,7 @@ export default function Partners() {
       />
       <AnimateIn variant="fade-up">
         <SectionHeader
+          as="h1"
           eyebrow="Partners"
           title="We stock and service trusted partners"
           subtitle="A curated selection of leading security manufacturers — so you get reliable hardware and genuine warranty support."

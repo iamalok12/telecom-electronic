@@ -33,7 +33,7 @@ export default function Footer() {
         <div>
           <h4 className="text-gray-900 font-semibold text-sm mb-4 uppercase tracking-wider">Quick Links</h4>
           <ul className="space-y-2">
-            {nav.primary.map((l) => (
+            {[...nav.primary, ...nav.services].map((l) => (
               <li key={l.path}>
                 <Link to={l.path} className="text-sm text-gray-500 hover:text-brand-600 transition">
                   {l.name}

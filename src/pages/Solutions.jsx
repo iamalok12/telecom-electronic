@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../config/firebase'
 import SectionHeader from '../components/SectionHeader'
 import AnimateIn from '../components/AnimateIn'
+import { getInitialData, isOffline } from '../utils/initialData'
 import SEO from '../components/SEO'
 import { createBreadcrumbStructuredData } from '../utils/structuredData'
 import shop from '../data/shop.json'
@@ -10,8 +12,8 @@ import { ServiceIcon, CheckIcon, PhoneIcon, WhatsAppIcon } from '../components/I
 import { getCtaLinks } from '../utils/links'
 
 export default function Solutions() {
-  const [solutions, setSolutions] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [solutions, setSolutions] = useState(() => getInitialData('solutions'))
+  const [loading, setLoading] = useState(() => getInitialData('solutions').length === 0)
   const cta = getCtaLinks()
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function Solutions() {
           id: doc.id,
           ...doc.data()
         }))
-        setSolutions(solutionsData)
+        if (!isOffline(querySnapshot)) setSolutions(solutionsData)
       } catch (error) {
         console.error('Error fetching solutions:', error)
       } finally {
@@ -42,16 +44,17 @@ export default function Solutions() {
   return (
     <div className="container-x py-14 md:py-20">
       <SEO 
-        title="Security Solutions - Installation, Maintenance & Support"
-        description="End-to-end security solutions including CCTV installation, maintenance, access control, fire safety, networking, and 24/7 support. Free site surveys available."
+        title="Security Solutions in Patna, Bihar"
+        description="CCTV, access control, biometric, fire safety and networking solutions in Patna, with installation and maintenance. Ask for a free site survey."
         keywords="CCTV installation, security system maintenance, access control systems, fire safety, security solutions, site survey, security support Patna"
         url="https://telecom-electronics.com/solutions"
         structuredData={breadcrumbData}
       />
       <AnimateIn variant="fade-up">
         <SectionHeader
+          as="h1"
           eyebrow="Solutions"
-          title="End-to-end security solutions"
+          title="End-to-end security solutions in Patna"
           subtitle="Whether you need a fresh installation or maintenance for an existing setup, our team handles it on-site with care."
         />
       </AnimateIn>
@@ -73,7 +76,7 @@ export default function Solutions() {
             <h3 className="mt-5 text-gray-900 font-semibold text-lg">{s.title}</h3>
             <p className="mt-2 text-sm text-gray-500 leading-relaxed">{s.description}</p>
             <ul className="mt-4 space-y-2">
-              {s.highlights.map((h) => (
+              {(s.highlights || []).map((h) => (
                 <li key={h} className="flex items-start gap-2 text-sm text-gray-600">
                   <CheckIcon className="w-4 h-4 mt-0.5 text-brand-600 shrink-0" />
                   {h}
@@ -85,6 +88,13 @@ export default function Solutions() {
         ))}
       </div>
       )}
+
+      <p className="mt-10 text-gray-600">
+        Planning a new camera setup? Read about{' '}
+        <Link to="/cctv-installation-patna" className="font-semibold text-brand-600 hover:text-brand-700">CCTV installation in Patna</Link>
+        {' '}or see{' '}
+        <Link to="/cctv-camera-price-patna" className="font-semibold text-brand-600 hover:text-brand-700">what affects CCTV camera prices</Link>.
+      </p>
 
       <AnimateIn variant="scale" delay={100}>
       <div className="mt-14 rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-6 md:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">

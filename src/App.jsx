@@ -10,6 +10,8 @@ import Products from './pages/Products'
 import Solutions from './pages/Solutions'
 import Partners from './pages/Partners'
 import Contact from './pages/Contact'
+import CctvInstallation from './pages/CctvInstallation'
+import CctvPrice from './pages/CctvPrice'
 import NotFound from './pages/NotFound'
 import OperationLogin from './pages/OperationLogin'
 import OperationLayout from './pages/OperationLayout'
@@ -30,6 +32,8 @@ export default function App() {
           <Route path="solutions" element={<Solutions />} />
           <Route path="partners" element={<Partners />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="cctv-installation-patna" element={<CctvInstallation />} />
+          <Route path="cctv-camera-price-patna" element={<CctvPrice />} />
         </Route>
 
         {/* Operation Login */}

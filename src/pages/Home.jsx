@@ -8,6 +8,7 @@ import SectionHeader from '../components/SectionHeader'
 import ProductCard from '../components/ProductCard'
 import AnimateIn from '../components/AnimateIn'
 import PromotionPopup from '../components/PromotionPopup'
+import { getInitialData, isOffline } from '../utils/initialData'
 import SEO from '../components/SEO'
 import { createLocalBusinessStructuredData, createBreadcrumbStructuredData, createWebSiteStructuredData } from '../utils/structuredData'
 import shop from '../data/shop.json'
@@ -42,10 +43,10 @@ const getCategoryIcon = (category) => {
 }
 
 export default function Home() {
-  const [products, setProducts] = useState([])
-  const [solutions, setSolutions] = useState([])
-  const [partners, setPartners] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [products, setProducts] = useState(() => getInitialData('products').filter((p) => p.featured === true))
+  const [solutions, setSolutions] = useState(() => getInitialData('solutions').slice(0, 3))
+  const [partners, setPartners] = useState(() => getInitialData('partners').slice(0, 12))
+  const [loading, setLoading] = useState(() => getInitialData('products').length === 0)
 
   // Fetch featured products, solutions, and partners from Firestore
   useEffect(() => {
@@ -61,7 +62,7 @@ export default function Home() {
           id: doc.id,
           ...doc.data()
         }))
-        setProducts(productsData)
+        if (!isOffline(productsSnapshot)) setProducts(productsData)
 
         // Fetch top 3 solutions
         const solutionsSnapshot = await getDocs(collection(db, 'solutions'))
@@ -69,7 +70,7 @@ export default function Home() {
           id: doc.id,
           ...doc.data()
         })).slice(0, 3)
-        setSolutions(solutionsData)
+        if (!isOffline(solutionsSnapshot)) setSolutions(solutionsData)
 
         // Fetch top 12 partners
         const partnersSnapshot = await getDocs(collection(db, 'partners'))
@@ -77,7 +78,7 @@ export default function Home() {
           id: doc.id,
           ...doc.data()
         })).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12)
-        setPartners(partnersData)
+        if (!isOffline(partnersSnapshot)) setPartners(partnersData)
       } catch (error) {
         console.error('Error fetching data:', error)
       } finally {
@@ -97,8 +98,8 @@ export default function Home() {
   return (
     <div>
       <SEO 
-        title="CCTV & Security Solutions in Patna, Bihar"
-        description="Your trusted partner for advanced CCTV cameras, security systems, and surveillance solutions in Patna. Serving government institutions, hospitals, and universities. Professional installation, maintenance, and 24/7 support since 1984."
+        title="CCTV Shop in Patna - Cameras & Installation"
+        description="CCTV shop on Frazer Road, Patna, since 1984. Buy CCTV cameras, DVRs and NVRs, with installation and maintenance for homes, shops and offices. Call or WhatsApp."
         keywords="CCTV cameras Patna, security systems Bihar, surveillance solutions, CCTV installation, IP cameras, DVR, NVR, access control, fire safety, security infrastructure Patna, government security systems, hospital CCTV, university surveillance"
         url="https://telecom-electronics.com/"
         structuredData={[websiteData, structuredData, breadcrumbData]}
@@ -172,6 +173,12 @@ export default function Home() {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
           >
             See all solutions <ArrowRightIcon className="w-4 h-4" />
+          </Link>
+          <Link
+            to="/cctv-installation-patna"
+            className="ml-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
+          >
+            CCTV installation in Patna <ArrowRightIcon className="w-4 h-4" />
           </Link>
         </AnimateIn>
       </section>
