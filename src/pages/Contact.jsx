@@ -9,6 +9,8 @@ import shop from '../data/shop.json'
 import { getCtaLinks } from '../utils/links'
 import { PhoneIcon, MailIcon, MapPinIcon, WhatsAppIcon, ArrowRightIcon } from '../components/Icons'
 
+const secondShop = shop.branches.find((b) => b.name === 'Security Zone')
+
 export default function Contact() {
   const cta = getCtaLinks()
   const [form, setForm] = useState({ name: '', phone: '', message: '' })
@@ -164,6 +166,26 @@ export default function Contact() {
                   </p>
                 ))}
               </div>
+            </div>
+          </div>
+          </AnimateIn>
+
+          <AnimateIn variant="fade-left" delay={320}>
+          <div className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-200 shrink-0">
+              <MapPinIcon className="w-5 h-5" />
+            </span>
+            <div>
+              <p className="text-xs uppercase tracking-wider text-gray-400">Dak Bungalow shop</p>
+              <p className="text-gray-900 font-medium">{secondShop.name}</p>
+              <p className="text-sm text-gray-500">{secondShop.address}</p>
+              <a href={`tel:${secondShop.phone.replace(/[^+\d]/g, '')}`} className="text-sm text-gray-700 hover:text-brand-600 transition">
+                {secondShop.phone}
+              </a>
+              <p className="mt-3 text-sm text-gray-500">{secondShop.hours}</p>
+              <a href={secondShop.page} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                Visit the {secondShop.name} page <ArrowRightIcon className="w-4 h-4" />
+              </a>
             </div>
           </div>
           </AnimateIn>

@@ -4,6 +4,7 @@
     { "name": "Products", "path": "/products" },
     { "name": "Solutions", "path": "/solutions" },
     { "name": "Partners", "path": "/partners" },
+    { "name": "Security Zone", "path": "/security-zone", "standalone": true },
     { "name": "Contact", "path": "/contact" }
   ],
   "services": [

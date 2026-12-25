@@ -341,6 +341,11 @@ export default function Home() {
                     <span>{b.hours}</span>
                   </li>
                 </ul>
+                {b.page && (
+                  <a href={b.page} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
+                    Visit the {b.name} page <ArrowRightIcon className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </AnimateIn>
           ))}

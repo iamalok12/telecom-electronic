@@ -35,9 +35,15 @@ export default function Footer() {
           <ul className="space-y-2">
             {[...nav.primary, ...nav.services].map((l) => (
               <li key={l.path}>
-                <Link to={l.path} className="text-sm text-gray-500 hover:text-brand-600 transition">
-                  {l.name}
-                </Link>
+                {l.standalone ? (
+                  <a href={l.path} className="text-sm text-gray-500 hover:text-brand-600 transition">
+                    {l.name}
+                  </a>
+                ) : (
+                  <Link to={l.path} className="text-sm text-gray-500 hover:text-brand-600 transition">
+                    {l.name}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

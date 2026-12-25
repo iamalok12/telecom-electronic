@@ -19,7 +19,7 @@ export default function Navbar() {
   }, [])
 
   const linkClass = ({ isActive }) =>
-    `px-3 py-2 text-sm font-medium transition-colors ${
+    `px-2 lg:px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
       isActive ? 'text-brand-600' : 'text-gray-600 hover:text-gray-900'
     }`
 
@@ -42,11 +42,18 @@ export default function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
-          {nav.primary.map((item) => (
-            <NavLink key={item.path} to={item.path} className={linkClass} end={item.path === '/'}>
-              {item.name}
-            </NavLink>
-          ))}
+          {nav.primary.map((item) =>
+            // Standalone pages are plain HTML files in public/, so they need a normal link
+            item.standalone ? (
+              <a key={item.path} href={item.path} className={linkClass({ isActive: false })}>
+                {item.name}
+              </a>
+            ) : (
+              <NavLink key={item.path} to={item.path} className={linkClass} end={item.path === '/'}>
+                {item.name}
+              </NavLink>
+            ),
+          )}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -71,21 +78,31 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden border-t border-gray-200 bg-white/95 backdrop-blur">
           <div className="container-x py-3 flex flex-col">
-            {nav.primary.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `px-3 py-3 rounded-lg text-base ${
-                    isActive ? 'text-brand-600 bg-brand-50' : 'text-gray-600 hover:bg-gray-50'
-                  }`
-                }
-              >
-                {item.name}
-              </NavLink>
-            ))}
+            {nav.primary.map((item) =>
+              item.standalone ? (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  className="px-3 py-3 rounded-lg text-base text-gray-600 hover:bg-gray-50"
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) =>
+                    `px-3 py-3 rounded-lg text-base ${
+                      isActive ? 'text-brand-600 bg-brand-50' : 'text-gray-600 hover:bg-gray-50'
+                    }`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              ),
+            )}
             <a
               href={cta.tel}
               className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-brand-600 text-white text-sm font-semibold"
